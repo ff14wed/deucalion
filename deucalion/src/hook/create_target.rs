@@ -220,7 +220,7 @@ impl Drop for CustomDetour {
     }
 }
 
-unsafe extern "C" {
+unsafe extern "llvm-intrinsic" {
     #[link_name = "llvm.returnaddress"]
     unsafe fn return_address(a: i32) -> *const u8;
 }
